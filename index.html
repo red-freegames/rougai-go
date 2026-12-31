@@ -1543,9 +1543,9 @@ function showResult({ busted, cleared, opensNext, newBest }) {
   const tName = runTitles.length ? titleById(runTitles[runTitles.length - 1]).name : save.titleSel ? titleById(save.titleSel).name : '称号なし';
   $('#r-score-label').hidden = !endless;   // エンドレスは「最終スコア」の見出しを付ける
   const post = endless
-    ? `【老害GO】エンドレス無双モードで生存時間: ${fmtTime(survive)} | スコア: ${fmt(score)}pt を記録！警察の包囲網を限界まで突破したぞ…！ #老害GO`
-    : allClear ? '【老害GO】全ステージ制覇！無刀流の境地に到達しました！ #老害GO'
-    : `【老害GO】スコア: ${fmt(score)}pt | 獲得称号: 『${tName}』 でDQNを${stats.kills || 0}人シバき倒した！ #老害GO`;
+    ? `【老害GO】エンドレス無双モードで生存時間: ${fmtTime(survive)} | スコア: ${fmt(score)}pt を記録！警察の包囲網を限界まで突破したぞ…！ #老害GO #REDFREEGAMES`
+    : allClear ? '【老害GO】全ステージ制覇！無刀流の境地に到達しました！ #老害GO #REDFREEGAMES'
+    : `【老害GO】スコア: ${fmt(score)}pt | 獲得称号: 『${tName}』 でDQNを${stats.kills || 0}人シバき倒した！ #老害GO #REDFREEGAMES`;
   $('#r-share').href = intentUrl(post);
   const st = (endless ? [['生存時間', fmtTime(survive)], ['DQN', (stats.kills || 0) + '人']] : [])
     .concat([['攻撃', stats.attacks + '回'], ['極', stats.just], ['強', stats.strong], ['中', stats.mid], ['弱', stats.weak],
@@ -1590,7 +1590,7 @@ function nextUnlock() {
     $('#u-name').textContent = t.name;
     $('#u-desc').textContent = `獲得条件：${t.cond}。称号画面からタイトルに掲げられる。`;
     $('#u-ok').textContent = unlockQueue.length ? '受け取って次へ' : '称号を受け取る';
-    $('#u-share').href = intentUrl(`【老害GO】称号『${t.name}』を獲得！ #老害GO`);
+    $('#u-share').href = intentUrl(`【老害GO】称号『${t.name}』を獲得！ #老害GO #REDFREEGAMES`);
     sfx.titleUnlock();
   } else {
     const i = item.i, w = WEAPONS[i];
@@ -1600,7 +1600,7 @@ function nextUnlock() {
     $('#u-name').textContent = w.name;
     $('#u-desc').textContent = `${w.desc}（射程 横${w.rx}・縦${w.ry}）`;
     $('#u-ok').textContent = unlockQueue.length ? '受け取って次へ' : '装備して受け取る';
-    $('#u-share').href = intentUrl(`【老害GO】新武器『${w.name}』をアンロック！ #老害GO`);
+    $('#u-share').href = intentUrl(`【老害GO】新武器『${w.name}』をアンロック！ #老害GO #REDFREEGAMES`);
     sfx.unlock();
   }
   m.hidden = false;
